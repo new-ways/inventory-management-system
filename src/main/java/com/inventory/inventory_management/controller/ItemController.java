@@ -2,6 +2,7 @@ package com.inventory.inventory_management.controller;
 
 import com.inventory.inventory_management.entity.InventoryItem;
 import com.inventory.inventory_management.service.ItemService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,17 +32,19 @@ public class ItemController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // POST create new item
+    // Update createItem method
     @PostMapping
-    public ResponseEntity<InventoryItem> createItem(@RequestBody InventoryItem item) {
+    public ResponseEntity<InventoryItem> createItem(
+            @Valid @RequestBody InventoryItem item) {
         InventoryItem created = itemService.createItem(item);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    // PUT update item
+    // Update updateItem method
     @PutMapping("/{id}")
-    public ResponseEntity<InventoryItem> updateItem(@PathVariable Long id,
-                                                    @RequestBody InventoryItem item) {
+    public ResponseEntity<InventoryItem> updateItem(
+            @PathVariable Long id,
+            @Valid @RequestBody InventoryItem item) {
         try {
             InventoryItem updated = itemService.updateItem(id, item);
             return ResponseEntity.ok(updated);

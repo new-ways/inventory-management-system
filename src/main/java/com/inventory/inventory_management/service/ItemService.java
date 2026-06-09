@@ -1,6 +1,7 @@
 package com.inventory.inventory_management.service;
 
 import com.inventory.inventory_management.entity.InventoryItem;
+import com.inventory.inventory_management.exception.ResourceNotFoundException;
 import com.inventory.inventory_management.repository.ItemRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,7 @@ public class ItemService {
         return itemRepository.findAll();
     }
 
-    // Get item by ID
+    // Get item by ID — returns Optional (used in controller)
     public Optional<InventoryItem> getItemById(Long id) {
         return itemRepository.findById(id);
     }
@@ -40,13 +41,15 @@ public class ItemService {
             item.setThreshold(updatedItem.getThreshold());
             item.setReorderQty(updatedItem.getReorderQty());
             return itemRepository.save(item);
-        }).orElseThrow(() -> new RuntimeException("Item not found with id: " + id));
+        }).orElseThrow(() -> new ResourceNotFoundException(
+                "Item not found with id: " + id));
     }
 
     // Delete item
     public void deleteItem(Long id) {
         if (!itemRepository.existsById(id)) {
-            throw new RuntimeException("Item not found with id: " + id);
+            throw new ResourceNotFoundException(
+                    "Item not found with id: " + id);
         }
         itemRepository.deleteById(id);
     }
